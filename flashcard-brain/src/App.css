@@ -1,0 +1,191 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+
+body {
+  margin: 0;
+  background-color: #0f172a; /* Sleek dark blue/gray */
+  color: #f8fafc;
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 600px;
+  padding: 40px 20px;
+}
+
+.glow-text {
+  font-size: 2.5rem;
+  margin-bottom: 5px;
+  background: linear-gradient(to right, #38bdf8, #818cf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-align: center;
+}
+
+.subtitle {
+  color: #94a3b8;
+  margin-top: 0;
+  margin-bottom: 30px;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Card Header Badges */
+.card-header {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+  width: 100%;
+  justify-content: center;
+}
+
+.badge {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.category-badge { background-color: #334155; color: #cbd5e1; }
+.diff-easy { background-color: rgba(34, 197, 94, 0.2); color: #4ade80; border: 1px solid #22c55e;}
+.diff-medium { background-color: rgba(234, 179, 8, 0.2); color: #facc15; border: 1px solid #eab308;}
+.diff-hard { background-color: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid #ef4444;}
+
+/* The 3D Flashcard Animation */
+.flashcard {
+  background-color: transparent;
+  width: 100%;
+  max-width: 450px;
+  height: 250px;
+  perspective: 1000px;
+  cursor: pointer;
+  margin-bottom: 25px;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.flashcard.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+  border-radius: 16px;
+  background: rgba(30, 41, 59, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+}
+
+.card-front h2, .card-back h2 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #f1f5f9;
+}
+
+.card-back {
+  transform: rotateY(180deg);
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+/* Controls & Buttons */
+.controls, .action-buttons {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.nav-btn {
+  padding: 12px 24px;
+  background-color: #3b82f6;
+  color: white;
+  font-size: 1rem;
+}
+
+.nav-btn:hover:not(:disabled) { background-color: #2563eb; transform: translateY(-2px); }
+.nav-btn:disabled { background-color: #1e293b; color: #475569; cursor: not-allowed; }
+
+.action-btn { padding: 8px 16px; font-size: 0.9rem; background-color: #334155; color: white;}
+.action-btn:hover { background-color: #475569; }
+.delete-btn:hover { background-color: #ef4444; }
+
+/* The Form */
+.card-form {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 450px;
+  padding: 25px;
+  background: #1e293b;
+  border-radius: 16px;
+  border: 1px solid #334155;
+  box-sizing: border-box;
+}
+
+.card-form h3 { margin-top: 0; color: #cbd5e1; }
+
+input, textarea, select {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #475569;
+  background-color: #0f172a;
+  color: white;
+  font-family: inherit;
+}
+
+textarea { resize: vertical; min-height: 80px; }
+input:focus, textarea:focus { outline: 2px solid #38bdf8; border-color: transparent; }
+
+.submit-btn {
+  padding: 14px;
+  background-color: #10b981;
+  color: white;
+  font-size: 1rem;
+  margin-top: 5px;
+}
+.submit-btn:hover { background-color: #059669; }
+
+.update-pulse { background-color: #f59e0b; animation: pulse 2s infinite; }
+.update-pulse:hover { background-color: #d97706; }
+.cancel-btn { background-color: transparent; border: 1px solid #ef4444; color: #ef4444; padding: 10px;}
+.cancel-btn:hover { background-color: rgba(239, 68, 68, 0.1); }
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+}
